@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基于CDN安装Vue</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.5.25/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">{{ message }}</div>
+    <script>
+        const vm = Vue.createApp({
+            data() {
+                return {
+                    message: 'Hello, Vue via CDN!'
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
