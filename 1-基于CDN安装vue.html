@@ -8,13 +8,28 @@
 </head>
 
 <body>
-    <div id="app">{{ message }}</div>
+    <div id="app">
+    <p>{{ num }}</p>
+    <button @click="add">点击自增</button>
+    <input v-model.number="num" type="number" />
+    </div>
+
     <script>
         const vm = Vue.createApp({
             data() {
                 return {
-                    message: 'Hello, Vue via CDN!'
+                    message: 'Hello, Vue via CDN!',
+                    num: 0
                 }
+            },
+            methods: {
+                add() {
+                    console.log('按钮被点击了');
+                    this.test();
+                }
+            },
+            test() {
+                 console.log('test 方法被调用');
             }
         }).mount('#app');
     </script>
