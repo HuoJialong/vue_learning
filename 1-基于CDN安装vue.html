@@ -10,15 +10,32 @@
 <body>
     <div id="app">
     <p>{{ num }}</p>
+    <p> {{Math.random(num)}}</p>
+    <p>{{ num+1 }}</p>
+    <p>{{ (num+0.22222).toFixed(2) }}</p>
+    <p>{{ parseInt(num+1.2333) }}</p>
+    <p>{{ Math.random(num) }}</p>
+    <p @click="shownum">{{ num }}</p>
     <button @click="add">点击自增</button>
     <input v-model.number="num" type="number" />
+    <p v-html="message">{{ num }}</p>
+    <hr>
+    <input v-model.number="num" type="number"/>
+    <input :value="num"/>  <!-- 只读属性，不能在修改值时保证所有的变量同步 -->
+    <br>
+    <select name="" id="" v-model.number="num">
+        <option :value="0">上海</option>
+        <option :value="1">北京</option>
+        <option :value="2">天津</option>
     </div>
+
+
 
     <script>
         const vm = Vue.createApp({
             data() {
                 return {
-                    message: 'Hello, Vue via CDN!',
+                    message: '<a href="http://www.baidu.com">百度一下</a>',
                     num: 0
                 }
             },
@@ -30,8 +47,10 @@
                 test() {
                     console.log('test 方法被调用'),
                     this.num += 1
-                }
-            }
+                },
+                shownum() {
+                    alert(this.num)
+            }}
         }).mount('#app');
     </script>
 </body>
